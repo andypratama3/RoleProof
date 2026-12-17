@@ -1,0 +1,10 @@
+{
+  "name": "roleproof",
+  "version": "0.1.0",
+  "description": "Local-only access control testing: log in as every actor, open every route, prove who can open what.",
+  "author": { "name": "Andy Pratama" },
+  "license": "MIT",
+  "keywords": ["security", "access-control", "authorization", "playwright", "testing"],
+  "skills": "./skills/",
+  "mcpServers": "./.mcp.json"
+}

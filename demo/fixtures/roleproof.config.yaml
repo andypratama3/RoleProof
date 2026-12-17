@@ -1,0 +1,57 @@
+version: 1
+product: KelasKu Demo
+target:
+  baseUrl: http://127.0.0.1:4310
+  stack: generic
+  environment: local
+login:
+  path: /login
+  usernameSelector: 'input[name="username"]'
+  passwordSelector: 'input[name="password"]'
+  submitSelector: 'button[type="submit"]'
+  timeoutMs: 10000
+actors:
+  - id: tamu
+    role: guest
+    auth: none
+  - id: siswa_a
+    role: siswa
+    auth: form
+    usernameEnv: RP_SISWA_A_USER
+    passwordEnv: RP_SISWA_A_PASS
+    identity: { path: /profil, text: RP-ID-SISWA-A }
+  - id: siswa_b
+    role: siswa
+    auth: form
+    usernameEnv: RP_SISWA_B_USER
+    passwordEnv: RP_SISWA_B_PASS
+    identity: { path: /profil, text: RP-ID-SISWA-B }
+  - id: guru
+    role: guru
+    auth: form
+    usernameEnv: RP_GURU_USER
+    passwordEnv: RP_GURU_PASS
+    identity: { path: /profil, text: RP-ID-GURU }
+  - id: admin
+    role: admin
+    auth: form
+    usernameEnv: RP_ADMIN_USER
+    passwordEnv: RP_ADMIN_PASS
+    identity: { path: /profil, text: RP-ID-ADMIN }
+network:
+  assetHosts: []
+  readOnlyPosts: []
+access:
+  loginPaths: [/login]
+  denyTexts:
+    - Akses ditolak
+    - Access denied
+execution:
+  concurrency: 5
+  navigationTimeoutMs: 10000
+  settleMs: 0
+report:
+  language: id
+  maskSelectors:
+    - 'input[type="password"]'
+    - '[data-sensitive]'

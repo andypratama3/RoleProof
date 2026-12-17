@@ -1,0 +1,12 @@
+{
+  "name": "roleproof",
+  "owner": { "name": "Andy Pratama" },
+  "plugins": [
+    {
+      "name": "roleproof",
+      "source": "./",
+      "description": "Local-only access control testing with deterministic verdicts and DOCX/HTML evidence reports.",
+      "version": "0.1.0"
+    }
+  ]
+}

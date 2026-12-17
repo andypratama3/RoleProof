@@ -1,0 +1,7 @@
+node_modules/
+dist/
+coverage/
+.roleproof/
+.kiro/
+package-lock.json
+*.md

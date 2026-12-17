@@ -1,0 +1,98 @@
+[
+  {
+    "domain": null,
+    "method": "GET|HEAD",
+    "uri": "/",
+    "name": null,
+    "action": "Closure",
+    "middleware": ["web"]
+  },
+  {
+    "domain": null,
+    "method": "GET|HEAD",
+    "uri": "_debugbar/open",
+    "name": "debugbar.openhandler",
+    "action": "Barryvdh\\Debugbar\\Controllers\\OpenHandlerController@handle",
+    "middleware": ["Barryvdh\\Debugbar\\Middleware\\DebugbarEnabled"]
+  },
+  {
+    "domain": null,
+    "method": "GET|HEAD",
+    "uri": "_ignition/health-check",
+    "name": "ignition.healthCheck",
+    "action": "Spatie\\LaravelIgnition\\Http\\Controllers\\HealthCheckController",
+    "middleware": ["Spatie\\LaravelIgnition\\Http\\Middleware\\RunnableSolutionsEnabled"]
+  },
+  {
+    "domain": null,
+    "method": "GET|HEAD",
+    "uri": "dashboard",
+    "name": "dashboard",
+    "action": "App\\Http\\Controllers\\DashboardController@index",
+    "middleware": ["web", "auth", "verified"]
+  },
+  {
+    "domain": null,
+    "method": "GET|HEAD",
+    "uri": "guru/rapor/{rapor}",
+    "name": "guru.rapor.show",
+    "action": "App\\Http\\Controllers\\RaporController@show",
+    "middleware": ["web", "auth:sanctum", "role:guru"]
+  },
+  {
+    "domain": null,
+    "method": "GET|HEAD",
+    "uri": "livewire/livewire.js",
+    "name": null,
+    "action": "Livewire\\Mechanisms\\FrontendAssets\\FrontendAssets@returnJavaScriptAsFile",
+    "middleware": []
+  },
+  {
+    "domain": null,
+    "method": "GET|HEAD",
+    "uri": "logout",
+    "name": "logout.get",
+    "action": "App\\Http\\Controllers\\Auth\\LogoutController",
+    "middleware": ["web", "auth"]
+  },
+  {
+    "domain": null,
+    "method": "POST",
+    "uri": "nilai",
+    "name": "nilai.store",
+    "action": "App\\Http\\Controllers\\NilaiController@store",
+    "middleware": ["web", "auth"]
+  },
+  {
+    "domain": null,
+    "method": "GET|HEAD",
+    "uri": "sanctum/csrf-cookie",
+    "name": "sanctum.csrf-cookie",
+    "action": "Laravel\\Sanctum\\Http\\Controllers\\CsrfCookieController@show",
+    "middleware": ["web"]
+  },
+  {
+    "domain": null,
+    "method": "GET|HEAD",
+    "uri": "storage/{path}",
+    "name": "storage.local",
+    "action": "Closure",
+    "middleware": []
+  },
+  {
+    "domain": null,
+    "method": "GET|HEAD",
+    "uri": "telescope/{view?}",
+    "name": "telescope",
+    "action": "Laravel\\Telescope\\Http\\Controllers\\HomeController@index",
+    "middleware": ["telescope"]
+  },
+  {
+    "domain": null,
+    "method": "GET|HEAD",
+    "uri": "up",
+    "name": null,
+    "action": "Closure",
+    "middleware": []
+  }
+]

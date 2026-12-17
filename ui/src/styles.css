@@ -1,0 +1,78 @@
+@import 'tailwindcss';
+
+/* PRD 12: calm control room palette. The default Tailwind palette is removed on purpose. */
+@theme {
+  --color-*: initial;
+  --color-canvas: #071b33;
+  --color-panel: #0d2747;
+  --color-raised: #15355c;
+  --color-line: #29496f;
+  --color-edge: #64809f;
+  --color-ink: #f4f8fc;
+  --color-muted: #afc1d4;
+  --color-ok: #20ad57;
+  --color-leak: #ff5a5f;
+  --color-blocked: #ffb020;
+  --color-review: #9aa9ba;
+  --color-letterbox: #030d1a;
+
+  /* System fonts only: the UI must work offline and the CSP allows no external fonts. */
+  --font-*: initial;
+  --font-sans:
+    system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', 'Noto Sans', 'Liberation Sans',
+    Arial, sans-serif;
+  --font-mono:
+    ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace;
+
+  --animate-reveal: reveal 200ms ease-out;
+  --animate-callout: callout 300ms ease-out;
+
+  @keyframes reveal {
+    from {
+      opacity: 0;
+    }
+  }
+
+  /* Scales from inside its box, so it never enters the record mode safe areas. */
+  @keyframes callout {
+    from {
+      opacity: 0;
+      transform: scale(0.96);
+    }
+  }
+}
+
+@layer base {
+  html {
+    color-scheme: dark;
+  }
+
+  body {
+    background-color: var(--color-canvas);
+    color: var(--color-ink);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--color-ink);
+    outline-offset: 2px;
+  }
+
+  button:not(:disabled),
+  summary,
+  label:has(> input[type='radio']) {
+    cursor: pointer;
+  }
+}
+
+/* Animations are decoration only: drop them entirely for users who ask for less motion. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

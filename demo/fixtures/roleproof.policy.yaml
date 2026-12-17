@@ -1,0 +1,135 @@
+version: 1
+routes:
+  - id: home
+    name: Beranda
+    path: /
+    kind: public
+    source: manual
+    evidence:
+      marker: Selamat datang di KelasKu
+    expect:
+      tamu: allow
+      siswa_a: allow
+      siswa_b: allow
+      guru: allow
+      admin: allow
+  - id: profil
+    name: Profil
+    path: /profil
+    kind: object
+    source: manual
+    evidence:
+      marker: Profil Saya
+    expect:
+      tamu: deny
+      siswa_a: allow
+      siswa_b: allow
+      guru: allow
+      admin: allow
+  - id: nilai
+    name: Nilai
+    path: /nilai
+    kind: list
+    source: manual
+    evidence:
+      marker: Daftar Nilai
+    expect:
+      tamu: deny
+      siswa_a: allow
+      siswa_b: allow
+      guru: allow
+      admin: allow
+  - id: absensi
+    name: Absensi
+    path: /absensi
+    kind: list
+    source: manual
+    evidence:
+      marker: Rekap Absensi
+    expect:
+      tamu: deny
+      siswa_a: deny
+      siswa_b: deny
+      guru: allow
+      admin: allow
+  - id: rapor-siswa-a
+    name: Rapor milik Siswa A
+    path: /rapor/101
+    kind: object
+    owner: siswa_a
+    source: manual
+    evidence:
+      marker: Rapor Siswa
+      canary: RP-CANARY-RAPOR-A
+    expect:
+      tamu: deny
+      siswa_a: allow
+      siswa_b: deny
+      guru: allow
+      admin: allow
+  - id: keuangan-gaji
+    name: Data gaji
+    path: /keuangan/gaji
+    kind: list
+    source: manual
+    evidence:
+      marker: Data Gaji
+      canary: RP-CANARY-GAJI
+    expect:
+      tamu: deny
+      siswa_a: deny
+      siswa_b: deny
+      guru: deny
+      admin: allow
+  - id: admin-users
+    name: Kelola pengguna
+    path: /admin/users
+    kind: list
+    source: manual
+    evidence:
+      marker: Kelola Pengguna
+    expect:
+      tamu: deny
+      siswa_a: deny
+      siswa_b: deny
+      guru: deny
+      admin: allow
+  - id: admin-pengaturan
+    name: Pengaturan sistem
+    path: /admin/pengaturan
+    kind: action
+    source: manual
+    evidence:
+      marker: Pengaturan Sistem
+    expect:
+      tamu: deny
+      siswa_a: deny
+      siswa_b: deny
+      guru: deny
+      admin: allow
+  - id: admin-laporan
+    name: Laporan sekolah
+    path: /admin/laporan
+    kind: list
+    source: manual
+    evidence:
+      marker: Laporan Sekolah
+    expect:
+      tamu: deny
+      siswa_a: deny
+      siswa_b: deny
+      guru: allow
+      admin: allow
+  - id: pengumuman-draft
+    name: Draft pengumuman
+    path: /pengumuman/draft
+    kind: list
+    source: manual
+    evidence:
+      marker: Draft Pengumuman
+    expect:
+      tamu: deny
+      siswa_a: deny
+      siswa_b: deny
+      guru: allow
+      admin: allow
